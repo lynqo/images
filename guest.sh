@@ -22,6 +22,8 @@ rhel)
   ;;
 esac
 systemctl enable qemu-guest-agent
+mkdir -p /etc/systemd/system-generators
+ln -sf /dev/null /etc/systemd/system-generators/systemd-ssh-generator
 
 cloud-init clean --logs
 rm -rf /etc/ssh/ssh_host_* /etc/netplan/50-cloud-init.yaml /etc/NetworkManager/system-connections/* \
